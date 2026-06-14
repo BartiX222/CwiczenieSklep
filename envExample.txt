@@ -1,0 +1,7 @@
+# Stwórz plik .env i wklej do niego poniższy kod:
+
+PORT=3000
+MONGO_URI=mongodb://localhost:27017/portal_aukcyjny
+SESSION_SECRET=PASTE_LONG_RANDOM_HEX_HERE
+CRYPTO_KEY=4a2f8e1b7c3d9f0e5a6b2c8d4f1e7a3b9c5d2f8e1b7c3d9f0e5a6b2c8d4f1e
+APP_NAME=Portal Aukcyjny
