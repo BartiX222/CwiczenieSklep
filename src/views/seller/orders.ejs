@@ -1,0 +1,42 @@
+<div class="page-header">
+    <h1>&#128203; Zamówienia na moje produkty</h1>
+</div>
+
+<% if (orders.length === 0) { %>
+    <div class="empty-state">
+        <p>Brak zamówień na Twoje produkty.</p>
+    </div>
+<% } else { %>
+    <div class="orders-list">
+        <% orders.forEach(order => { %>
+            <%
+                const myItems = order.items.filter(item =>
+                    item.sellerId && item.sellerId.toString() === sellerId
+                );
+                if (myItems.length === 0) return;
+                const myTotal = myItems.reduce((s, i) => s + i.price * i.quantity, 0);
+            %>
+            <div class="order-card">
+                <div class="order-header">
+                    <div>
+                        <span class="order-id">Zamówienie #<%= order._id.toString().slice(-8).toUpperCase() %></span>
+                        <span class="order-date"><%= new Date(order.createdAt).toLocaleDateString('pl-PL', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) %></span>
+                        <span class="order-client">Klient: <strong><%= order.clientId?.username || 'Nieznany' %></strong></span>
+                    </div>
+                    <span class="status-badge status-<%= order.status.replace(' ', '-') %>"><%= order.status %></span>
+                </div>
+                <div class="order-items">
+                    <% myItems.forEach(item => { %>
+                        <div class="order-item-row">
+                            <span><%= item.name %> &times; <%= item.quantity %></span>
+                            <span><%= (item.price * item.quantity).toFixed(2) %> zł</span>
+                        </div>
+                    <% }) %>
+                </div>
+                <div class="order-footer">
+                    <strong>Wartość Twoich pozycji: <%= myTotal.toFixed(2) %> zł</strong>
+                </div>
+            </div>
+        <% }) %>
+    </div>
+<% } %>

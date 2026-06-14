@@ -1,0 +1,30 @@
+<nav class="navbar">
+    <div class="nav-brand">
+        <a href="/">&#128722; <%= appName %></a>
+    </div>
+    <div class="nav-links">
+        <% if (currentUser) { %>
+            <% if (currentUser.role === 'klient') { %>
+                <a href="/client/products">Produkty</a>
+                <a href="/client/cart" class="cart-link">
+                    Koszyk <% if (cartCount > 0) { %><span class="badge"><%= cartCount %></span><% } %>
+                </a>
+                <a href="/client/orders">Zamówienia</a>
+            <% } else if (currentUser.role === 'sprzedawca') { %>
+                <a href="/seller/dashboard">Panel</a>
+                <a href="/seller/products">Produkty</a>
+                <a href="/seller/orders">Zamówienia</a>
+                <a href="/seller/reviews">Opinie</a>
+            <% } %>
+        <% } else { %>
+            <a href="/auth/login">Logowanie</a>
+            <a href="/auth/register">Rejestracja</a>
+        <% } %>
+    </div>
+    <% if (currentUser) { %>
+    <div class="nav-user">
+        <span class="user-info">&#128100; <%= currentUser.username %> <em class="role-badge role-<%= currentUser.role %>"><%= currentUser.role %></em></span>
+        <a href="/auth/logout" class="btn btn-outline btn-sm">Wyloguj</a>
+    </div>
+    <% } %>
+</nav>

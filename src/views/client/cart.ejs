@@ -1,0 +1,52 @@
+<div class="page-header">
+    <h1>&#128722; Koszyk</h1>
+</div>
+
+<% if (cart.length === 0) { %>
+    <div class="empty-state">
+        <p>&#128722; Twój koszyk jest pusty.</p>
+        <a href="/client/products" class="btn btn-primary">Przeglądaj produkty</a>
+    </div>
+<% } else { %>
+    <div class="cart-layout">
+        <div class="cart-items">
+            <% cart.forEach(item => { %>
+                <div class="cart-item">
+                    <div class="cart-item-info">
+                        <h3 class="cart-item-name"><%= item.name %></h3>
+                        <p class="cart-item-price"><%= item.price.toFixed(2) %> zł / szt.</p>
+                        <p class="cart-item-qty">Ilość: <strong><%= item.quantity %></strong></p>
+                    </div>
+                    <div class="cart-item-total">
+                        <span class="cart-item-subtotal"><%= (item.price * item.quantity).toFixed(2) %> zł</span>
+                        <form method="POST" action="/client/cart/remove/<%= item.productId %>">
+                            <button type="submit" class="btn btn-danger btn-sm">&#128465; Usuń</button>
+                        </form>
+                    </div>
+                </div>
+            <% }) %>
+        </div>
+
+        <div class="cart-summary">
+            <h2>Podsumowanie</h2>
+            <div class="summary-row">
+                <span>Produkty (<%= cart.reduce((s, i) => s + i.quantity, 0) %> szt.)</span>
+                <span><%= total.toFixed(2) %> zł</span>
+            </div>
+            <div class="summary-total">
+                <strong>Razem:</strong>
+                <strong class="price-big"><%= total.toFixed(2) %> zł</strong>
+            </div>
+            <form method="POST" action="/client/cart/checkout">
+                <div class="form-group">
+                    <label for="address">Adres dostawy *</label>
+                    <textarea id="address" name="address" rows="2" required placeholder="ul. Przykładowa 1, 00-000 Warszawa"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full btn-lg">
+                    &#9989; Złóż zamówienie
+                </button>
+            </form>
+            <a href="/client/products" class="btn btn-outline btn-full" style="margin-top:8px">Kontynuuj zakupy</a>
+        </div>
+    </div>
+<% } %>

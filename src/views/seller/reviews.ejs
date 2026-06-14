@@ -1,0 +1,28 @@
+<div class="page-header">
+    <h1>&#11088; Opinie klientów</h1>
+</div>
+
+<% if (reviews.length === 0) { %>
+    <div class="empty-state">
+        <p>Brak opinii do wyświetlenia.</p>
+    </div>
+<% } else { %>
+    <div class="reviews-list">
+        <% reviews.forEach(review => { %>
+            <div class="review-card">
+                <div class="review-header">
+                    <span class="review-author">&#128100; <%= review.clientId?.username || 'Użytkownik' %></span>
+                    <span class="review-product">Produkt: <strong><%= review.productId?.name || '—' %></strong></span>
+                    <span class="review-stars">
+                        <% for (let i = 1; i <= 5; i++) { %>
+                            <span class="<%= i <= review.stars ? 'star-filled' : 'star-empty' %>">&#11088;</span>
+                        <% } %>
+                        <strong>(<%= review.stars %>/5)</strong>
+                    </span>
+                    <span class="review-date"><%= new Date(review.createdAt).toLocaleDateString('pl-PL') %></span>
+                </div>
+                <p class="review-text"><%= review.text %></p>
+            </div>
+        <% }) %>
+    </div>
+<% } %>

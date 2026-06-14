@@ -1,0 +1,35 @@
+<div class="page-header">
+    <h1>&#128203; Moje zamówienia</h1>
+</div>
+
+<% if (orders.length === 0) { %>
+    <div class="empty-state">
+        <p>Nie masz jeszcze żadnych zamówień.</p>
+        <a href="/client/products" class="btn btn-primary">Zacznij zakupy</a>
+    </div>
+<% } else { %>
+    <div class="orders-list">
+        <% orders.forEach(order => { %>
+            <div class="order-card">
+                <div class="order-header">
+                    <div>
+                        <span class="order-id">Zamówienie #<%= order._id.toString().slice(-8).toUpperCase() %></span>
+                        <span class="order-date"><%= new Date(order.createdAt).toLocaleDateString('pl-PL', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) %></span>
+                    </div>
+                    <span class="status-badge status-<%= order.status.replace(' ', '-') %>"><%= order.status %></span>
+                </div>
+                <div class="order-items">
+                    <% order.items.forEach(item => { %>
+                        <div class="order-item-row">
+                            <span><%= item.name %> &times; <%= item.quantity %></span>
+                            <span><%= (item.price * item.quantity).toFixed(2) %> zł</span>
+                        </div>
+                    <% }) %>
+                </div>
+                <div class="order-footer">
+                    <strong>Łącznie: <%= order.total.toFixed(2) %> zł</strong>
+                </div>
+            </div>
+        <% }) %>
+    </div>
+<% } %>

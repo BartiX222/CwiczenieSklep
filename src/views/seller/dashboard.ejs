@@ -1,0 +1,35 @@
+<div class="page-header">
+    <h1>&#128200; Panel sprzedawcy</h1>
+    <p>Witaj, <strong><%= currentUser.username %></strong>!</p>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon">&#128230;</div>
+        <div class="stat-value"><%= productCount %></div>
+        <div class="stat-label">Aktywnych produktów</div>
+        <a href="/seller/products" class="btn btn-outline btn-sm">Zarządzaj</a>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon">&#128203;</div>
+        <div class="stat-value"><%= orderCount %></div>
+        <div class="stat-label">Zamówień</div>
+        <a href="/seller/orders" class="btn btn-outline btn-sm">Zobacz</a>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon">&#11088;</div>
+        <div class="stat-value"><%= reviewCount %></div>
+        <div class="stat-label">Opinii klientów</div>
+        <a href="/seller/reviews" class="btn btn-outline btn-sm">Przeglądaj</a>
+    </div>
+</div>
+
+<div class="quick-actions">
+    <h2>Szybkie akcje</h2>
+    <div class="action-buttons">
+        <a href="/seller/products/add" class="btn btn-primary btn-lg">&#43; Dodaj nowy produkt</a>
+        <a href="/seller/products" class="btn btn-outline btn-lg">&#128203; Lista produktów</a>
+        <a href="/seller/orders" class="btn btn-outline btn-lg">&#128230; Zamówienia</a>
+        <a href="/seller/reviews" class="btn btn-outline btn-lg">&#11088; Opinie</a>
+    </div>
+</div>

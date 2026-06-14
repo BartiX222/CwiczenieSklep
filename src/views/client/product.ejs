@@ -1,0 +1,92 @@
+<div class="breadcrumb">
+    <a href="/client/products">&#8592; Wróć do listy</a>
+</div>
+
+<% if (error) { %>
+    <div class="alert alert-error"><%= error %></div>
+<% } %>
+
+<div class="product-detail">
+    <div class="product-detail-media">
+        <% if (product.image) { %>
+            <img src="<%= product.image %>" alt="<%= product.name %>" class="product-detail-img" onerror="this.style.display='none'">
+        <% } else { %>
+            <div class="product-detail-placeholder">&#128247;</div>
+        <% } %>
+    </div>
+
+    <div class="product-detail-info">
+        <span class="product-category"><%= product.category %></span>
+        <h1 class="product-detail-name"><%= product.name %></h1>
+        <div class="product-detail-meta">
+            <span>Sprzedawca: <strong><%= product.sellerId?.username || 'Nieznany' %></strong></span>
+            <% if (avgStars) { %>
+                <span>&#11088; <%= avgStars %>/5 (<%= reviews.length %> opinii)</span>
+            <% } %>
+        </div>
+        <p class="product-detail-desc"><%= product.description || 'Brak opisu.' %></p>
+        <div class="product-detail-price">
+            <span class="price-big"><%= product.price.toFixed(2) %> zł</span>
+            <span class="product-stock <%= product.stock < 5 ? 'stock-low' : '' %>">
+                Dostępnych: <%= product.stock %> szt.
+            </span>
+        </div>
+
+        <% if (product.stock > 0) { %>
+            <form method="POST" action="/client/cart/add/<%= product._id %>">
+                <button type="submit" class="btn btn-primary btn-lg">
+                    &#128722; <%= inCart ? 'Dodaj kolejną sztukę' : 'Dodaj do koszyka' %>
+                </button>
+            </form>
+        <% } else { %>
+            <div class="alert alert-warning">Produkt niedostępny</div>
+        <% } %>
+    </div>
+</div>
+
+<hr class="section-divider">
+
+<div class="reviews-section">
+    <h2>&#128172; Opinie klientów (<%= reviews.length %>)</h2>
+
+    <div class="review-form-card">
+        <h3><%= userReview ? 'Edytuj swoją opinię' : 'Dodaj opinię' %></h3>
+        <form method="POST" action="/client/products/<%= product._id %>/review">
+            <div class="stars-input">
+                <label>Ocena:</label>
+                <div class="star-group">
+                    <% for (let i = 5; i >= 1; i--) { %>
+                        <input type="radio" name="stars" id="star<%= i %>" value="<%= i %>"
+                            <%= (userReview && userReview.stars === i) ? 'checked' : (i === 5 && !userReview ? 'checked' : '') %>>
+                        <label for="star<%= i %>" title="<%= i %> gwiazdek">&#11088;</label>
+                    <% } %>
+                </div>
+            </div>
+            <div class="form-group">
+                <textarea name="text" rows="3" placeholder="Napisz swoją opinię..." required class="review-textarea"><%= userReview ? userReview.text : '' %></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Opublikuj opinię</button>
+        </form>
+    </div>
+
+    <% if (reviews.length === 0) { %>
+        <p class="empty-state">Brak opinii. Bądź pierwszy!</p>
+    <% } else { %>
+        <div class="reviews-list">
+            <% reviews.forEach(review => { %>
+                <div class="review-card">
+                    <div class="review-header">
+                        <span class="review-author">&#128100; <%= review.clientId?.username || 'Użytkownik' %></span>
+                        <span class="review-stars">
+                            <% for (let i = 1; i <= 5; i++) { %>
+                                <span class="<%= i <= review.stars ? 'star-filled' : 'star-empty' %>">&#11088;</span>
+                            <% } %>
+                        </span>
+                        <span class="review-date"><%= new Date(review.createdAt).toLocaleDateString('pl-PL') %></span>
+                    </div>
+                    <p class="review-text"><%= review.text %></p>
+                </div>
+            <% }) %>
+        </div>
+    <% } %>
+</div>

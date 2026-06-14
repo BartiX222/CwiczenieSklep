@@ -1,0 +1,59 @@
+<div class="auth-container">
+    <div class="auth-card auth-card-wide">
+        <h1 class="auth-title">&#128221; Rejestracja</h1>
+        <% if (error) { %>
+            <div class="alert alert-error"><%= error %></div>
+        <% } %>
+        <form method="POST" action="/auth/register" class="auth-form">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="username">Nazwa użytkownika *</label>
+                    <input type="text" id="username" name="username" required placeholder="min. 3 znaki">
+                </div>
+                <div class="form-group">
+                    <label for="email">Adres e-mail *</label>
+                    <input type="email" id="email" name="email" required placeholder="twoj@email.pl">
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="password">Hasło *</label>
+                <input type="password" id="password" name="password" required placeholder="min. 6 znaków">
+            </div>
+            <div class="form-group">
+                <label>Typ konta *</label>
+                <div class="role-selector">
+                    <label class="role-option">
+                        <input type="radio" name="role" value="klient" checked>
+                        <span class="role-card">
+                            <span class="role-icon">&#128722;</span>
+                            <strong>Klient</strong>
+                            <small>Kupuję produkty</small>
+                        </span>
+                    </label>
+                    <label class="role-option">
+                        <input type="radio" name="role" value="sprzedawca">
+                        <span class="role-card">
+                            <span class="role-icon">&#128176;</span>
+                            <strong>Sprzedawca</strong>
+                            <small>Sprzedaję produkty</small>
+                        </span>
+                    </label>
+                </div>
+            </div>
+            <hr class="form-divider">
+            <p class="form-note">&#128274; Poniższe dane są szyfrowane i przechowywane bezpiecznie.</p>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="address">Adres (opcjonalne)</label>
+                    <input type="text" id="address" name="address" placeholder="ul. Przykładowa 1, Warszawa">
+                </div>
+                <div class="form-group">
+                    <label for="phone">Telefon (opcjonalne)</label>
+                    <input type="tel" id="phone" name="phone" placeholder="+48 123 456 789">
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Utwórz konto</button>
+        </form>
+        <p class="auth-footer">Masz już konto? <a href="/auth/login">Zaloguj się</a></p>
+    </div>
+</div>
